@@ -1,44 +1,33 @@
-const http = require("node:http")
-const dotenv = require("dotenv")
-dotenv.config()
+export default {
+	async fetch(request, env, ctx) {
+		if (!currentUser) {
+			await init(env)
+		}
 
-////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+		const url = new URL(request.url)
+		const path = url.pathname
+		const method = request.method
 
-// handle incoming requests
-const server = http.createServer((request, response) => {
-	const url = request.url
-	const met = request.method
+		// this code is tailored to my needs, however if you would rather just have a 1 to 1 redirect
+		// where only the domain changes, use the last case in the switch statement and remove the
+		// first two cases. 
 
-	// this code is tailored to my needs, however if you would rather just have a 1 to 1 redirect
-	// where only the domain changes, use the last case in the switch statement and remove the
-	// first two cases. 
-
-	switch (url) { 
+		switch (path) {
 		case "/":
-			response.writeHead(308, {
-				"Location": process.env.DOMAIN+"/hdg"
+			return new Response(302, {
+				status: 302,
+				headers: { "Location": env.DOMAIN+"/hdg" },
 			})
-			response.end()
-
-			break
 		case "/developers":
-			response.writeHead(308, {
-				"Location": process.env.DOMAIN+"/hdg/developers"
+			return new Response(302, {
+				status: 302,
+				headers: { "Location": env.DOMAIN+"/hdg/developers" },
 			})
-			response.end()
-
-			break
 		default:
-			response.writeHead(308, {
-				"Location": process.env.DOMAIN+url
+			return new Response(302, {
+				status: 302,
+				headers: { "Location": env.DOMAIN+path },
 			})
-			response.end()
-
-			break
-	}
-})
-
-// make the server
-server.listen(process.env.PORT, "127.0.0.1", () => {
-	console.log("Listening on 127.0.0.1:"+process.env.PORT)
-})
+		}
+	},
+}
