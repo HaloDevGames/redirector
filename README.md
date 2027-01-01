@@ -4,12 +4,13 @@ A simple NodeJS redirector for use when moving to new domains. This was whipped 
 ## Deployment
 Clone the repo:
 ```sh
-git clone https://github.com/HaloDevGames/redirector nodejs
-cd nodejs
+git clone https://github.com/HaloDevGames/redirector
+cd redirector
 ```
-Optionally, rename the folder to `redirector`:
-```sh
-mv nodejs redirector
+Fetch the NodeJS branch and clone that:
+```
+git fetch
+git checkout nodejs
 ```
 Populate the `.env_sample` and rename it to `.env`
 
